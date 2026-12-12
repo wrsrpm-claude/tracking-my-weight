@@ -3,7 +3,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Figtree:wght@400..600&display=swap">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500..800&family=Figtree:wght@400..600&display=swap">
 <style>
 /* Layout: one screen at a time from a bottom tab bar, bright and light. The whole page takes the colour of whoever is logging: pink for Noey, blue for Poom. */
 :root {
@@ -242,7 +242,7 @@ button:active:not(:disabled) { opacity: .55; }
   --band: #FFFFFF; --band-ink: #2B2024; --band-muted: #937F87; --band-line: #F0E5E2;
   --accent: #B0365F; --s1: #B0365F; --s2: #C08A3E; --gold: #C6A15B;
   --shadow: 0 1px 2px rgba(60, 30, 40, .04), 0 8px 24px rgba(60, 30, 40, .06);
-  --display: "Fraunces", Georgia, "Times New Roman", serif;
+  --display: "Manrope", "Figtree", "Leelawadee UI", system-ui, sans-serif;
 }
 :root[data-person="poom"] {
   --bg: #F4F6FA; --tint: #E8EEF8;
@@ -300,6 +300,10 @@ nav { background: rgba(255, 255, 255, .88); -webkit-backdrop-filter: saturate(1.
 .lock h2 { font-family: var(--display); }
 .lock .pick button.noey { background: #B0365F; }
 .lock .pick button.poom { background: #2B579E; }
+/* Clean, upright type: tight, heavy numbers read as premium without flourish */
+.brand { font-weight: 800; letter-spacing: -.03em; }
+.hero, .bigfield input, .duo-name, .net strong { font-weight: 700; letter-spacing: -.03em; }
+.datenav h2 { font-weight: 700; letter-spacing: -.01em; }
 </style>
 
 <div class="lock" id="lock" hidden></div>
