@@ -858,7 +858,7 @@ button:active:not(:disabled) { opacity: .55; }
         s += '<path class="ln ' + ser.cls + '-s" d="' + ser.pts.map(function (p, i) { return (i ? 'L' : 'M') + X(p.t).toFixed(1) + ' ' + Y(p.y).toFixed(1); }).join('') + '"/>';
         var showAll = ser.pts.length <= 20;
         ser.pts.forEach(function (p, i) {
-          if (showAll || i === ser.pts.length - 1) s += '<circle class="dot ' + ser.cls + '-f" cx="' + X(p.t).toFixed(1) + '" cy="' + Y(p.y).toFixed(1) + '" r="4"/>';
+          if (showAll || cfg.dots || i === ser.pts.length - 1) s += '<circle class="dot ' + (p.cls || ser.cls) + '-f" cx="' + X(p.t).toFixed(1) + '" cy="' + Y(p.y).toFixed(1) + '" r="4"/>';
         });
         var last = ser.pts[ser.pts.length - 1];
         labels.push({ x: X(last.t) + 8, y: Y(last.y) + 4, text: (multi ? ser.name + ' ' : '') + n(last.y) });
@@ -884,7 +884,7 @@ button:active:not(:disabled) { opacity: .55; }
         html += '<div><i class="' + ser.cls + '-b"></i>' + esc(p.tip || (ser.name + ' ' + n(p.y))) + '</div>';
         if (cfg.kind === 'line') {
           var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-          c.setAttribute('class', 'dot ' + ser.cls + '-f'); c.setAttribute('cx', x); c.setAttribute('cy', Y(p.y)); c.setAttribute('r', 5);
+          c.setAttribute('class', 'dot ' + (p.cls || ser.cls) + '-f'); c.setAttribute('cx', x); c.setAttribute('cy', Y(p.y)); c.setAttribute('r', 5);
           hov.appendChild(c);
         }
       });
@@ -978,7 +978,7 @@ button:active:not(:disabled) { opacity: .55; }
     }
     var dLegend = h('div', { class: 'legend' }, h('span', null, h('i', { class: 's1-b' }), 'Deficit (−)'), h('span', null, h('i', { class: 's2-b' }), 'Surplus (+)'));
     chart('Calorie deficit / surplus', dSum, df.length ? dLegend : null, df.length ? function (el) {
-      drawPlot(el, Object.assign({ kind: 'bar', zero: true, height: 190, label: 'Daily calorie deficit and surplus chart', series: [{ name: 'Deficit', cls: 's1', pts: df }] }, base));
+      drawPlot(el, Object.assign({ kind: 'line', zero: true, dots: true, height: 200, label: 'Daily calorie deficit and surplus chart', series: [{ name: 'Deficit', cls: 's1', pts: df }] }, base));
     } : null, state.plans.length ? 'No calories in this period' : 'Set your TDEE in the Plan tab to see your daily deficit or surplus');
 
     // protein
@@ -990,13 +990,13 @@ button:active:not(:disabled) { opacity: .55; }
     } : null, 'No protein in this period');
 
     // cardio
-    var ca = pts('cardio').filter(function (p) { return p.y > 0; });
-    ca.forEach(function (p) { p.tip = n(p.y) + ' min'; });
-    var total = ca.reduce(function (a, p) { return a + p.y; }, 0);
-    var caSum = ca.length ? h('div', { class: 'chart-sum' }, n(total) + ' min total · ' + plural(ca.length, 'day')) : null;
-    chart('Cardio (minutes)', caSum, null, ca.length ? function (el) {
-      drawPlot(el, Object.assign({ kind: 'bar', zero: true, height: 150, label: 'Cardio minutes chart', series: [{ name: 'Cardio', cls: 's1', pts: ca }] }, base));
-    } : null, 'No cardio in this period');
+    var lastWeek = [], todayIdx = keyToIdx(todayKey());
+    for (var c7 = 6; c7 >= 0; c7--) { var k7 = idxToKey(todayIdx - c7); lastWeek.push(days[k7] && days[k7].cardio || 0); }
+    var weekTotal = lastWeek.reduce(function (a, x) { return a + x; }, 0), weekDays = lastWeek.filter(function (x) { return x > 0; }).length;
+    root.appendChild(h('div', { class: 'chart' },
+      h('div', { class: 'chart-head' }, h('h3', null, 'Cardio · last 7 days'),
+        weekTotal ? h('div', { class: 'chart-sum' }, h('span', { class: 'hero' }, n(Math.round(weekTotal / 7 * 10) / 10) + ' min'), ' a day on average · ' + n(weekTotal) + ' min in total · ' + weekDays + ' of 7 days') : null),
+      weekTotal ? null : h('div', { class: 'empty' }, 'No cardio in the last 7 days')));
 
     // lift progress
     var partOptions = ['all'].concat(Object.keys(EXERCISES));
