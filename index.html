@@ -353,11 +353,11 @@ nav { background: rgba(255, 255, 255, .88); -webkit-backdrop-filter: saturate(1.
 
   var EXERCISES = {
     Chest: ['Bench Press', 'Incline Bench Press', 'Incline Dumbbell Press', 'Dumbbell Bench Press', 'Chest Press Machine', 'Chest Fly', 'Cable Crossover', 'Push Up', 'Dips'],
-    Back: ['Lat Pulldown', 'Pull Up', 'Barbell Row', 'Dumbbell Row', 'Seated Cable Row', 'T-Bar Row', 'Deadlift', 'Face Pull', 'Back Extension'],
+    Back: ['Lat Pulldown', 'Close Grip Lat Pulldown', 'Pull Up', 'Barbell Row', 'Dumbbell Row', 'Seated Cable Row', 'T-Bar Row', 'Deadlift', 'Face Pull', 'Back Extension'],
     Shoulders: ['Overhead Press', 'Dumbbell Shoulder Press', 'Shoulder Press Machine', 'Lateral Raise', 'Front Raise', 'Rear Delt Fly', 'Face Pull', 'Shrug'],
     Arms: ['Biceps Curl', 'Hammer Curl', 'Preacher Curl', 'Cable Curl', 'Triceps Pushdown', 'Skull Crusher', 'Overhead Triceps Extension', 'Dips'],
     Push: ['Bench Press', 'Incline Dumbbell Press', 'Chest Fly', 'Overhead Press', 'Lateral Raise', 'Triceps Pushdown', 'Skull Crusher', 'Dips', 'Push Up'],
-    Pull: ['Lat Pulldown', 'Pull Up', 'Barbell Row', 'Seated Cable Row', 'Deadlift', 'Face Pull', 'Rear Delt Fly', 'Biceps Curl', 'Hammer Curl'],
+    Pull: ['Lat Pulldown', 'Close Grip Lat Pulldown', 'Pull Up', 'Barbell Row', 'Seated Cable Row', 'Deadlift', 'Face Pull', 'Rear Delt Fly', 'Biceps Curl', 'Hammer Curl'],
     Legs: ['Squat', 'Leg Press', 'Romanian Deadlift', 'Lunge', 'Bulgarian Split Squat', 'Leg Extension', 'Leg Curl', 'Hip Thrust', 'Calf Raise'],
     'Full Body': ['Squat', 'Deadlift', 'Bench Press', 'Overhead Press', 'Barbell Row', 'Pull Up', 'Lunge', 'Push Up', 'Plank'],
     Core: ['Plank', 'Side Plank', 'Crunch', 'Sit Up', 'Hanging Leg Raise', 'Lying Leg Raise', 'Russian Twist', 'Cable Crunch', 'Ab Wheel Rollout', 'Dead Bug', 'Mountain Climber', 'Bicycle Crunch']
@@ -501,7 +501,14 @@ nav { background: rgba(255, 255, 255, .88); -webkit-backdrop-filter: saturate(1.
   function volume(e) { return e.sets.reduce(function (a, s) { return a + (s.kg || 0) * (s.reps || 0); }, 0); }
   function hasValues(e) { return e.sets.some(function (s) { return s.kg != null || s.reps != null; }); }
   function uniform(e) { return e.sets.every(function (s) { return s.kg === e.sets[0].kg && s.reps === e.sets[0].reps; }); }
-  function sameName(a, b) { return a.trim().toLowerCase() === b.trim().toLowerCase(); }
+  // Names match regardless of case, spaces and hyphens: "close-grip lat pulldown" is "Close Grip Lat Pulldown"
+  function nameKey(x) { return String(x).toLowerCase().replace(/[^a-z0-9\u0E00-\u0E7F]+/g, ''); }
+  function sameName(a, b) { return nameKey(a) === nameKey(b); }
+  function knownName(x) {
+    var key = nameKey(x), found = null;
+    Object.keys(EXERCISES).forEach(function (p) { EXERCISES[p].forEach(function (nm) { if (!found && nameKey(nm) === key) found = nm; }); });
+    return found;
+  }
   function earlierKeys(date) { return Object.keys(state.days).filter(function (k) { return k < date; }).sort().reverse(); }
   function lastSession(name, date) {
     if (!name.trim()) return null;
@@ -706,7 +713,7 @@ nav { background: rgba(255, 255, 255, .88); -webkit-backdrop-filter: saturate(1.
 
   function exerciseNames() {
     var seen = {}, out = [];
-    function add(x) { var k = x.trim().toLowerCase(); if (k && !seen[k]) { seen[k] = 1; out.push(x.trim()); } }
+    function add(x) { var k = nameKey(x); if (k && !seen[k]) { seen[k] = 1; out.push(knownName(x) || x.trim()); } }
     Object.keys(state.days).sort().reverse().forEach(function (k) { state.days[k].exercises.forEach(function (e) { add(e.name); }); });
     COMMON_EXERCISES.forEach(add);
     Object.keys(EXERCISES).forEach(function (p) { EXERCISES[p].forEach(add); });
@@ -856,6 +863,8 @@ nav { background: rgba(255, 255, 255, .88); -webkit-backdrop-filter: saturate(1.
     return h('div', { class: 'ex' },
       h('div', { class: 'ex-head' },
         h('input', { id: 'ex-' + i + '-name', class: 'txt', list: 'ex-names', placeholder: 'Exercise name, e.g. Bench Press', value: ex.name, 'aria-label': 'Exercise name', oninput: function (e) { ensureDay().exercises[i].name = e.target.value; touch(); }, onchange: function (e) {
+          var canon = knownName(e.target.value);
+          if (canon && canon !== e.target.value) { e.target.value = canon; ensureDay().exercises[i].name = canon; touch(); }
           var el = $('ex-' + i + '-prev'), txt = prevText(e.target.value);
           el.textContent = txt; el.hidden = !txt;
           refreshExSum(i);
@@ -1113,13 +1122,13 @@ nav { background: rgba(255, 255, 255, .88); -webkit-backdrop-filter: saturate(1.
     }
     var counts = {}, display = {};
     keys.forEach(function (k) { days[k].exercises.forEach(function (e) {
-      var nm = e.name.trim(), id = nm.toLowerCase();
+      var nm = knownName(e.name) || e.name.trim(), id = nameKey(nm);
       if (nm && topSet(e) && inPart(nm, days[k])) { counts[id] = (counts[id] || 0) + 1; display[id] = nm; }
     }); });
     var ids = Object.keys(counts).sort(function (a, b2) { return counts[b2] - counts[a] || (a < b2 ? -1 : 1); });
     (state.part === 'all' ? Object.keys(EXERCISES) : [state.part]).forEach(function (p) {
       (EXERCISES[p] || []).forEach(function (nm) {
-        var id = nm.toLowerCase();
+        var id = nameKey(nm);
         if (!display[id]) { display[id] = nm; ids.push(id); }
       });
     });
@@ -1129,7 +1138,7 @@ nav { background: rgba(255, 255, 255, .88); -webkit-backdrop-filter: saturate(1.
     var sessions = [];
     if (state.exercise) keys.forEach(function (k) {
       var sets = [];
-      days[k].exercises.forEach(function (e) { if (e.name.trim().toLowerCase() === state.exercise) sets = sets.concat(e.sets.filter(function (x) { return x.kg != null || x.reps != null; })); });
+      days[k].exercises.forEach(function (e) { if (nameKey(e.name) === state.exercise) sets = sets.concat(e.sets.filter(function (x) { return x.kg != null || x.reps != null; })); });
       if (sets.length) sessions.push({ key: k, sets: sets, ex: { sets: sets } });
     });
     function bucketOf(k) {
