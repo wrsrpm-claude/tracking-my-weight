@@ -1101,8 +1101,10 @@ nav { background: rgba(255, 255, 255, .88); -webkit-backdrop-filter: saturate(1.
     // cardio
     var ca = pts('cardio').filter(function (p) { return p.y > 0; });
     ca.forEach(function (p) { p.tip = n(p.y) + ' min'; });
-    var c7 = seven('cardio');
-    var caSum = h('div', { class: 'chart-sum' }, h('span', { class: 'hero' }, n(Math.round(c7.avg * 10) / 10) + ' min'), ' a day · 7-day average · ' + n(c7.total) + ' min in total');
+    // Cardio: total minutes this week, Sunday to Saturday
+    var wkStart = keyToIdx(todayKey()) - new Date().getDay(), wkTotal = 0, wkDays = 0;
+    for (var wi = 0; wi < 7; wi++) { var wd = days[idxToKey(wkStart + wi)]; if (wd && wd.cardio) { wkTotal += wd.cardio; wkDays++; } }
+    var caSum = h('div', { class: 'chart-sum' }, h('span', { class: 'hero' }, n(wkTotal) + ' min'), ' this week (Sun ' + short(idxToKey(wkStart)) + ' – Sat ' + short(idxToKey(wkStart + 6)) + ') · ' + plural(wkDays, 'day'));
     chart('Cardio', caSum, null, ca.length ? function (el) {
       drawPlot(el, Object.assign({ kind: 'bar', zero: true, height: 150, label: 'Cardio minutes chart', series: [{ name: 'Cardio', cls: 's1', pts: ca }] }, base));
     } : null, 'No cardio in this period');
