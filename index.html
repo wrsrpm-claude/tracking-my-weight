@@ -3,7 +3,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500..700&family=Figtree:wght@400..600&display=swap">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Figtree:wght@400..600&display=swap">
 <style>
 /* Layout: one screen at a time from a bottom tab bar, bright and light. The whole page takes the colour of whoever is logging: pink for Noey, blue for Poom. */
 :root {
@@ -233,6 +233,73 @@ button:active:not(:disabled) { opacity: .55; }
 .metric-edit { font-size: 12px; min-height: 0; padding: 0; }
 .bigfield input[readonly] { caret-color: transparent; cursor: default; }
 .view-only .addrow, .view-only .metric-edit { display: none; }
+
+/* Premium look: warm ivory ground, white cards on soft shadows, serif numbers */
+:root {
+  --bg: #FAF6F3; --field: #FFFFFF; --tint: #F8ECEF;
+  --ink: #2B2024; --ink2: #5C4A52; --muted: #937F87;
+  --line: #F0E5E2; --axis: #E5D5D3;
+  --band: #FFFFFF; --band-ink: #2B2024; --band-muted: #937F87; --band-line: #F0E5E2;
+  --accent: #B0365F; --s1: #B0365F; --s2: #C08A3E; --gold: #C6A15B;
+  --shadow: 0 1px 2px rgba(60, 30, 40, .04), 0 8px 24px rgba(60, 30, 40, .06);
+  --display: "Fraunces", Georgia, "Times New Roman", serif;
+}
+:root[data-person="poom"] {
+  --bg: #F4F6FA; --tint: #E8EEF8;
+  --ink: #1B2433; --ink2: #46546B; --muted: #7C889B;
+  --line: #E3E8F0; --axis: #CDD6E3;
+  --band-ink: #1B2433; --band-muted: #7C889B; --band-line: #E3E8F0;
+  --accent: #2B579E; --s1: #2B579E;
+  --shadow: 0 1px 2px rgba(20, 35, 60, .04), 0 8px 24px rgba(20, 35, 60, .07);
+}
+:root[data-person="both"] { --tint: #F3ECE4; --accent: #8A6A43; --s1: #8A6A43; }
+body { background: var(--bg); }
+.brand { font: 600 24px/1.15 var(--display); color: var(--ink); letter-spacing: -.01em; }
+.brand::after { content: "."; color: var(--accent); }
+.sect h3, .chart h3, .data h3, .goals-title, .subhead { font: 600 11px/1.4 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.hero { font: 600 30px/1.1 var(--display); color: var(--accent); letter-spacing: -.01em; }
+.datenav h2 { font: 600 18px/1.3 var(--display); }
+.bigfield { border-bottom: 1px solid var(--band-line); }
+.bigfield input { font: 600 30px/1.2 var(--display); color: var(--ink); }
+.net strong { font-family: var(--display); }
+.score, .chart, .ex, .tablewrap { background: var(--field); border: 0; box-shadow: var(--shadow); border-radius: 20px; }
+.score { padding: 22px 18px; }
+.chart { padding: 18px 16px 14px; gap: 10px; }
+.who { background: var(--field); box-shadow: var(--shadow); border-radius: 999px; padding: 4px; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.who button { border-radius: 999px; min-height: 40px; }
+.who button[aria-pressed=true] { background: var(--accent); color: #FFFFFF; box-shadow: none; }
+nav { background: rgba(255, 255, 255, .88); -webkit-backdrop-filter: saturate(1.4) blur(16px); backdrop-filter: saturate(1.4) blur(16px); border-top: 1px solid var(--line); }
+.chip { background: var(--field); border-color: var(--line); }
+.chip.on { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+.chip.on button.x { color: #FFFFFF; }
+.btn, .txt, .seg, .addrow input, .addrow button, .datenav input, .datenav button { border-color: var(--line); }
+.btn.primary { box-shadow: 0 6px 16px rgba(0, 0, 0, .12); }
+.seg { background: var(--field); }
+.seg button[aria-pressed=true] { background: var(--accent); color: #FFFFFF; }
+.pr { background: var(--gold); color: #FFFFFF; }
+.net { border-top-color: var(--line); }
+.empty { background: transparent; border: 1px dashed var(--axis); }
+.tip { border-radius: 10px; box-shadow: var(--shadow); }
+.plot .ln { stroke-width: 2.25; }
+.plot .area { opacity: .12; }
+.s1-a { fill: var(--s1); }
+.pn-s { stroke: #B0365F; } .pp-s { stroke: #2B579E; }
+.pn-f { fill: #B0365F; } .pp-f { fill: #2B579E; }
+.pn-b { background: #B0365F; } .pp-b { background: #2B579E; }
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.duo-card { background: var(--field); border-radius: 20px; box-shadow: var(--shadow); padding: 14px 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.duo-name { font: 600 20px/1.1 var(--display); }
+.duo-card.noey .duo-name { color: #B0365F; }
+.duo-card.poom .duo-name { color: #2B579E; }
+.stats { display: grid; gap: 10px; margin: 0; }
+.stats.wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.stats div { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.stats dt { font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.stats dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.lock { background: var(--bg); }
+.lock h2 { font-family: var(--display); }
+.lock .pick button.noey { background: #B0365F; }
+.lock .pick button.poom { background: #2B579E; }
 </style>
 
 <div class="lock" id="lock" hidden></div>
@@ -249,6 +316,7 @@ button:active:not(:disabled) { opacity: .55; }
     <section class="pane" id="history" aria-label="History" hidden></section>
     <section class="pane" id="plan" aria-label="TDEE plan" hidden></section>
     <section class="pane" id="goals" aria-label="Goals" hidden></section>
+    <section class="pane" id="both" aria-label="Both of you" hidden></section>
   </div>
   <section class="data" id="data-tools" aria-label="Your data" hidden>
     <h3>Your data</h3>
@@ -276,7 +344,7 @@ button:active:not(:disabled) { opacity: .55; }
 (function () {
   'use strict';
   var LOCAL_KEY = 'somjod-v1';
-  var DEFAULT_SPLITS = ['Chest', 'Back', 'Shoulders', 'Arms', 'Push', 'Pull', 'Legs', 'Full Body'];
+  var DEFAULT_SPLITS = ['Chest', 'Back', 'Shoulders', 'Arms', 'Core', 'Push', 'Pull', 'Legs', 'Full Body'];
   var COMMON_EXERCISES = ['Bench Press', 'Incline Dumbbell Press', 'Chest Fly', 'Push Up', 'Overhead Press', 'Lateral Raise', 'Rear Delt Fly', 'Lat Pulldown', 'Pull Up', 'Barbell Row', 'Seated Cable Row', 'Deadlift', 'Face Pull', 'Biceps Curl', 'Hammer Curl', 'Triceps Pushdown', 'Skull Crusher', 'Squat', 'Leg Press', 'Romanian Deadlift', 'Leg Curl', 'Leg Extension', 'Calf Raise', 'Hip Thrust'];
 
   var EXERCISES = {
@@ -287,9 +355,10 @@ button:active:not(:disabled) { opacity: .55; }
     Push: ['Bench Press', 'Incline Dumbbell Press', 'Chest Fly', 'Overhead Press', 'Lateral Raise', 'Triceps Pushdown', 'Skull Crusher', 'Dips', 'Push Up'],
     Pull: ['Lat Pulldown', 'Pull Up', 'Barbell Row', 'Seated Cable Row', 'Deadlift', 'Face Pull', 'Rear Delt Fly', 'Biceps Curl', 'Hammer Curl'],
     Legs: ['Squat', 'Leg Press', 'Romanian Deadlift', 'Lunge', 'Bulgarian Split Squat', 'Leg Extension', 'Leg Curl', 'Hip Thrust', 'Calf Raise'],
-    'Full Body': ['Squat', 'Deadlift', 'Bench Press', 'Overhead Press', 'Barbell Row', 'Pull Up', 'Lunge', 'Push Up']
+    'Full Body': ['Squat', 'Deadlift', 'Bench Press', 'Overhead Press', 'Barbell Row', 'Pull Up', 'Lunge', 'Push Up', 'Plank'],
+    Core: ['Plank', 'Side Plank', 'Crunch', 'Sit Up', 'Hanging Leg Raise', 'Lying Leg Raise', 'Russian Twist', 'Cable Crunch', 'Ab Wheel Rollout', 'Dead Bug', 'Mountain Climber', 'Bicycle Crunch']
   };
-  var PART_ALIASES = { 'อก': 'Chest', 'หลัง': 'Back', 'ไหล่': 'Shoulders', 'แขน': 'Arms', 'ขา': 'Legs' };
+  var PART_ALIASES = { 'อก': 'Chest', 'หลัง': 'Back', 'ไหล่': 'Shoulders', 'แขน': 'Arms', 'ขา': 'Legs', 'ท้อง': 'Core', 'หน้าท้อง': 'Core', 'แกนกลาง': 'Core' };
   function exercisesFor(part) { return EXERCISES[PART_ALIASES[part] || part] || null; }
 
   var state = {
@@ -312,19 +381,28 @@ button:active:not(:disabled) { opacity: .55; }
   var GOALS = { cut: 'Cut', bulk: 'Bulk', maintain: 'Maintain' };
   var editingPlan = null;
   // When periods overlap, the one that started most recently applies.
-  function planFor(date) {
-    return state.plans.filter(function (p) { return p.start <= date && (!p.end || date <= p.end); })
+  function planIn(plans, date) {
+    return plans.filter(function (p) { return p.start <= date && (!p.end || date <= p.end); })
       .sort(function (a, b) { return a.start < b.start ? 1 : -1; })[0] || null;
+  }
+  function planFor(date) { return planIn(state.plans, date); }
+  // A date outside every period is counted as maintenance at the nearest period's TDEE, so a forgotten plan still tracks.
+  function tdeeIn(plans, date) {
+    var p = planIn(plans, date); if (p) return p.tdee;
+    var before = plans.filter(function (x) { return x.start <= date; }).sort(function (a, b) { return a.start < b.start ? 1 : -1; })[0];
+    var any = before || plans.slice().sort(function (a, b) { return a.start < b.start ? -1 : 1; })[0];
+    return any ? any.tdee : null;
   }
   function cardioIn(p) {
     return Object.keys(state.days).reduce(function (sum, k) {
       return k >= p.start && (!p.end || k <= p.end) ? sum + (state.days[k].cardio || 0) : sum;
     }, 0);
   }
-  function deficitFor(d, date) {
-    var p = planFor(date);
-    return p && d.calIn != null ? p.tdee + (d.calOut || 0) - d.calIn : null;
+  function deficitIn(plans, d, date) {
+    var t = tdeeIn(plans, date);
+    return t != null && d.calIn != null ? t + (d.calOut || 0) - d.calIn : null;
   }
+  function deficitFor(d, date) { return deficitIn(state.plans, d, date); }
   function profile() { return PROFILES.filter(function (p) { return p.id === state.profile; })[0] || PROFILES[0]; }
   function fileTag() { return state.mode === 'local' || state.mode === 'cloud' ? profile().id + '-' : ''; }
   function loadProfile() {
@@ -340,6 +418,7 @@ button:active:not(:disabled) { opacity: .55; }
   }
   function switchProfile(id) {
     if (id === state.profile) return;
+    if (state.profile === 'both') leaveTogether();
     flushNow();
     if (state.mode === 'cloud') { openBook(id); return; }
     state.profile = id;
@@ -353,10 +432,11 @@ button:active:not(:disabled) { opacity: .55; }
   function renderWho() {
     var root = $('who'); root.textContent = ''; root.hidden = false;
     document.documentElement.setAttribute('data-person', state.profile);
-    root.className = 'who' + (state.mode === 'cloud' && cloud.me === 'poom' ? ' one' : '');
-    PROFILES.filter(function (p) { return state.mode !== 'cloud' || cloudBook(p.id); }).forEach(function (p) {
+    root.className = 'who';
+    PROFILES.forEach(function (p) {
       root.appendChild(h('button', { type: 'button', id: 'who-' + p.id, 'aria-pressed': p.id === state.profile ? 'true' : 'false', onclick: function () { switchProfile(p.id); } }, p.label));
     });
+    root.appendChild(h('button', { type: 'button', id: 'who-both', 'aria-pressed': state.profile === 'both' ? 'true' : 'false', onclick: function () { if (state.profile !== 'both') openTogether(); } }, 'Both'));
   }
 
   // ---------- dates ----------
@@ -557,9 +637,15 @@ button:active:not(:disabled) { opacity: .55; }
   function updatePlanLine() {
     var root = $('plan-line'); if (!root) return;
     root.textContent = '';
-    var d = day(), p = planFor(state.date);
-    // With a plan, cal deficit is the number that matters. Showing net beside it reads as a contradiction.
-    var netRow = $('net-v') && $('net-v').parentNode; if (netRow) netRow.hidden = !!p;
+    var d = day(), p = planFor(state.date), fallbackTdee = p ? null : tdeeIn(state.plans, state.date);
+    // With a TDEE, cal deficit is the number that matters. Showing net beside it reads as a contradiction.
+    var netRow = $('net-v') && $('net-v').parentNode; if (netRow) netRow.hidden = !!p || fallbackTdee != null;
+    if (!p && fallbackTdee != null) {
+      root.appendChild(h('span', { id: 'plan-info' }, 'No goal set · Maintain at TDEE ' + n(fallbackTdee) + ' kcal'));
+      var fd = deficitFor(d, state.date);
+      root.appendChild(h('strong', { id: 'plan-deficit' }, fd == null ? 'Cal deficit —' : fd > 0 ? 'Cal deficit ' + n(fd) + ' kcal' : fd < 0 ? 'Cal surplus ' + n(-fd) + ' kcal' : 'No deficit or surplus'));
+      return;
+    }
     if (!p) {
       root.appendChild(h('span', null, 'No TDEE set for this date'));
       root.appendChild(h('button', { type: 'button', class: 'linkbtn', onclick: function () { setView('plan'); } }, 'Set TDEE'));
@@ -855,10 +941,14 @@ button:active:not(:disabled) { opacity: .55; }
       var labels = [];
       cfg.series.forEach(function (ser) {
         if (!ser.pts.length) return;
+        if (cfg.area && !multi) {
+          var floor = cfg.zero ? Y(Math.max(y0, Math.min(0, y1))) : Y(y0);
+          s += '<path class="area ' + ser.cls + '-a" d="M' + X(ser.pts[0].t).toFixed(1) + ' ' + floor.toFixed(1) + ser.pts.map(function (p) { return 'L' + X(p.t).toFixed(1) + ' ' + Y(p.y).toFixed(1); }).join('') + 'L' + X(ser.pts[ser.pts.length - 1].t).toFixed(1) + ' ' + floor.toFixed(1) + 'Z"/>';
+        }
         s += '<path class="ln ' + ser.cls + '-s" d="' + ser.pts.map(function (p, i) { return (i ? 'L' : 'M') + X(p.t).toFixed(1) + ' ' + Y(p.y).toFixed(1); }).join('') + '"/>';
-        var showAll = ser.pts.length <= 20;
+        // No dots on the lines: a lone point still needs one to be seen
         ser.pts.forEach(function (p, i) {
-          if (showAll || cfg.dots || i === ser.pts.length - 1) s += '<circle class="dot ' + (p.cls || ser.cls) + '-f" cx="' + X(p.t).toFixed(1) + '" cy="' + Y(p.y).toFixed(1) + '" r="4"/>';
+          if (cfg.dots || ser.pts.length === 1) s += '<circle class="dot ' + (p.cls || ser.cls) + '-f" cx="' + X(p.t).toFixed(1) + '" cy="' + Y(p.y).toFixed(1) + '" r="4"/>';
         });
         var last = ser.pts[ser.pts.length - 1];
         labels.push({ x: X(last.t) + 8, y: Y(last.y) + 4, text: (multi ? ser.name + ' ' : '') + n(last.y) });
@@ -956,7 +1046,7 @@ button:active:not(:disabled) { opacity: .55; }
       wSum = h('div', { class: 'chart-sum' }, h('span', { class: 'hero' }, n(w[w.length - 1].y) + ' kg'), w.length > 1 ? signed(Math.round(delta * 10) / 10) + ' kg ' + rangeText() : null);
     }
     chart('Body weight', wSum, null, w.length ? function (el) {
-      drawPlot(el, Object.assign({ kind: 'line', zero: false, height: 210, label: 'Body weight chart', series: [{ name: 'Body weight', cls: 's1', pts: w }] }, base));
+      drawPlot(el, Object.assign({ kind: 'line', zero: false, area: true, height: 210, label: 'Body weight chart', series: [{ name: 'Body weight', cls: 's1', pts: w }] }, base));
     } : null, 'No body weight in this period. Enter it in the log and the chart updates right away');
 
     // calories
@@ -976,27 +1066,33 @@ button:active:not(:disabled) { opacity: .55; }
         h('span', { class: 'hero' }, signed(mean) + ' kcal'),
         ' a day on average (' + (mean < 0 ? 'deficit' : mean > 0 ? 'surplus' : 'even') + ') · ' + signed(total) + ' kcal in total over ' + plural(df.length, 'day'));
     }
-    var dLegend = h('div', { class: 'legend' }, h('span', null, h('i', { class: 's1-b' }), 'Deficit (−)'), h('span', null, h('i', { class: 's2-b' }), 'Surplus (+)'));
+    var dLegend = h('p', { class: 'hint' }, 'Below 0 is a deficit, above 0 a surplus');
     chart('Calorie deficit / surplus', dSum, df.length ? dLegend : null, df.length ? function (el) {
-      drawPlot(el, Object.assign({ kind: 'line', zero: true, dots: true, height: 200, label: 'Daily calorie deficit and surplus chart', series: [{ name: 'Deficit', cls: 's1', pts: df }] }, base));
+      drawPlot(el, Object.assign({ kind: 'line', zero: true, area: true, height: 200, label: 'Daily calorie deficit and surplus chart', series: [{ name: 'Deficit', cls: 's1', pts: df }] }, base));
     } : null, state.plans.length ? 'No calories in this period' : 'Set your TDEE in the Plan tab to see your daily deficit or surplus');
 
-    // protein
+    // Protein and cardio: daily bars, headed by the average over the last 7 days (every day counts, logged or not)
+    function seven(field) {
+      var t = 0, c = 0, e = keyToIdx(todayKey());
+      for (var i = 0; i < 7; i++) { var d7 = days[idxToKey(e - i)]; if (d7 && d7[field]) { t += d7[field]; c++; } }
+      return { avg: t / 7, total: t, count: c };
+    }
     var pr = pts('protein').filter(function (p) { return p.y > 0; });
     pr.forEach(function (p) { p.tip = n(p.y) + ' g'; });
-    var prSum = pr.length ? h('div', { class: 'chart-sum' }, 'Daily average ' + n(Math.round(avg(pr))) + ' g · ' + plural(pr.length, 'day')) : null;
-    chart('Protein (grams)', prSum, null, pr.length ? function (el) {
+    var p7 = seven('protein');
+    var prSum = h('div', { class: 'chart-sum' }, h('span', { class: 'hero' }, n(Math.round(p7.avg)) + ' g'), ' a day · 7-day average · ' + p7.count + ' of 7 days logged');
+    chart('Protein', prSum, null, pr.length ? function (el) {
       drawPlot(el, Object.assign({ kind: 'bar', zero: true, height: 150, label: 'Protein grams chart', series: [{ name: 'Protein', cls: 's1', pts: pr }] }, base));
     } : null, 'No protein in this period');
 
     // cardio
-    var lastWeek = [], todayIdx = keyToIdx(todayKey());
-    for (var c7 = 6; c7 >= 0; c7--) { var k7 = idxToKey(todayIdx - c7); lastWeek.push(days[k7] && days[k7].cardio || 0); }
-    var weekTotal = lastWeek.reduce(function (a, x) { return a + x; }, 0), weekDays = lastWeek.filter(function (x) { return x > 0; }).length;
-    root.appendChild(h('div', { class: 'chart' },
-      h('div', { class: 'chart-head' }, h('h3', null, 'Cardio · last 7 days'),
-        weekTotal ? h('div', { class: 'chart-sum' }, h('span', { class: 'hero' }, n(Math.round(weekTotal / 7 * 10) / 10) + ' min'), ' a day on average · ' + n(weekTotal) + ' min in total · ' + weekDays + ' of 7 days') : null),
-      weekTotal ? null : h('div', { class: 'empty' }, 'No cardio in the last 7 days')));
+    var ca = pts('cardio').filter(function (p) { return p.y > 0; });
+    ca.forEach(function (p) { p.tip = n(p.y) + ' min'; });
+    var c7 = seven('cardio');
+    var caSum = h('div', { class: 'chart-sum' }, h('span', { class: 'hero' }, n(Math.round(c7.avg * 10) / 10) + ' min'), ' a day · 7-day average · ' + n(c7.total) + ' min in total');
+    chart('Cardio', caSum, null, ca.length ? function (el) {
+      drawPlot(el, Object.assign({ kind: 'bar', zero: true, height: 150, label: 'Cardio minutes chart', series: [{ name: 'Cardio', cls: 's1', pts: ca }] }, base));
+    } : null, 'No cardio in this period');
 
     // lift progress
     var partOptions = ['all'].concat(Object.keys(EXERCISES));
@@ -1079,7 +1175,7 @@ button:active:not(:disabled) { opacity: .55; }
         return h('button', { type: 'button', 'aria-pressed': state.bucket === r[0] ? 'true' : 'false', onclick: function () { state.bucket = r[0]; renderCharts(); } }, r[1]);
       })));
     chart('Exercise progress', liftSum, filters, lift.length ? function (el) {
-      drawPlot(el, Object.assign({ kind: 'line', zero: false, label: 'Top weight per ' + state.bucket + ' for ' + (display[state.exercise] || ''), series: [{ name: display[state.exercise], cls: 's1', pts: lift }] }, base));
+      drawPlot(el, Object.assign({ kind: 'line', zero: false, area: true, label: 'Top weight per ' + state.bucket + ' for ' + (display[state.exercise] || ''), series: [{ name: display[state.exercise], cls: 's1', pts: lift }] }, base));
     } : null, !ids.length ? 'No ' + state.part + ' exercises logged yet. Add one in the Log tab with weight and reps' : counts[state.exercise] ? 'No data for this exercise in this period. Try a wider range' : 'No weight logged for ' + display[state.exercise] + ' yet. Add weight and reps in the Log tab and your progress appears here');
     if (shown.length) {
       var perLabel = state.bucket === 'month' ? 'Month' : 'Week';
@@ -1229,12 +1325,15 @@ button:active:not(:disabled) { opacity: .55; }
       if (b === current) return 1;
       return a.start < b.start ? 1 : -1;
     });
-    root.appendChild(h('h3', { class: 'goals-title' }, 'Goals for ' + profile().label));
+    // This week comes first and needs no goal
+    root.appendChild(h('h3', { class: 'goals-title' }, 'This week · ' + profile().label));
+    root.appendChild(h('div', { class: 'ex goal-card' }, statList(weekStats(state.days, state.plans), false)));
     if (!list.length) {
-      root.appendChild(h('div', { class: 'empty' }, 'Add a period in the Plan tab and its goals appear here'));
+      root.appendChild(h('p', { class: 'hint' }, 'No goal set, and that’s fine. Set a TDEE once in Plan and every day is tracked against it as maintenance.'));
       root.appendChild(h('button', { type: 'button', class: 'btn primary', id: 'goals-to-plan', onclick: function () { setView('plan'); } }, 'Go to Plan'));
       return;
     }
+    root.appendChild(h('h3', { class: 'goals-title' }, 'Goals'));
     list.forEach(function (p) {
       var last = p.end && p.end < today ? p.end : today;
       var total = p.start > today ? 0 : keyToIdx(last) - keyToIdx(p.start) + 1;
@@ -1249,10 +1348,128 @@ button:active:not(:disabled) { opacity: .55; }
     });
   }
 
+  // ---------- this week, and both of you ----------
+  function weekStats(days, plans) {
+    var end = keyToIdx(todayKey()), st = { logged: 0, inSum: 0, inDays: 0, defSum: 0, defDays: 0, protein: 0, cardio: 0, workouts: 0 };
+    for (var i = 6; i >= 0; i--) {
+      var k = idxToKey(end - i), d = days[k]; if (!d) continue;
+      if (!isEmpty(d)) st.logged++;
+      if (d.calIn != null) { st.inSum += d.calIn; st.inDays++; }
+      var v = deficitIn(plans, d, k); if (v != null) { st.defSum += v; st.defDays++; }
+      st.protein += d.protein || 0; st.cardio += d.cardio || 0;
+      if (d.splits.length || d.exercises.length) st.workouts++;
+    }
+    var wk = Object.keys(days).filter(function (k) { return days[k].weight != null && keyToIdx(k) > end - 30; }).sort();
+    st.weightNow = wk.length ? days[wk[wk.length - 1]].weight : null;
+    st.weightChange = wk.length > 1 ? Math.round((days[wk[wk.length - 1]].weight - days[wk[0]].weight) * 10) / 10 : null;
+    return st;
+  }
+  function statList(st, compact) {
+    var dAvg = st.defDays ? Math.round(st.defSum / st.defDays) : null;
+    var rows = [
+      ['Days logged', st.logged + ' of 7'],
+      ['Calories in', st.inDays ? n(Math.round(st.inSum / st.inDays)) + ' kcal/day' : '—'],
+      ['Deficit / surplus', dAvg == null ? 'Set TDEE in Plan' : dAvg > 0 ? 'Deficit ' + n(dAvg) + ' kcal/day' : dAvg < 0 ? 'Surplus ' + n(-dAvg) + ' kcal/day' : 'Even'],
+      ['Protein', n(Math.round(st.protein / 7)) + ' g/day'],
+      ['Cardio', n(Math.round(st.cardio / 7 * 10) / 10) + ' min/day'],
+      ['Workouts', st.workouts + ' of 7 days'],
+      ['Weight', st.weightNow == null ? '—' : n(st.weightNow) + ' kg' + (st.weightChange == null ? '' : ' · ' + signed(st.weightChange) + ' kg in 30 days')]
+    ];
+    return h('dl', { class: 'stats' + (compact ? '' : ' wide') }, rows.map(function (r) { return h('div', null, h('dt', null, r[0]), h('dd', null, r[1])); }));
+  }
+  var together = { data: {}, stops: [] }, togetherTimer = null;
+  function leaveTogether() {
+    together.stops.forEach(function (stop) { stop(); });
+    together.stops = []; together.data = {};
+    $('both').hidden = true;
+    document.querySelector('nav').hidden = false;
+  }
+  function openTogether() {
+    flushNow();
+    if (state.mode === 'cloud' && cloud.stop) { cloud.stop(); cloud.stop = null; }
+    state.profile = 'both';
+    document.documentElement.setAttribute('data-person', 'both');
+    document.documentElement.classList.remove('view-only');
+    $('viewnote').hidden = true;
+    together.data = {};
+    renderWho();
+    setStatus('Both of you · view only');
+    if (state.mode === 'cloud') {
+      PROFILES.forEach(function (p) {
+        together.stops.push(cloud.db.collection('books/' + cloud.books[p.id].r + '/items').onSnapshot(function (snap) {
+          var dta = { days: {}, plans: [], loaded: true };
+          snap.docs.forEach(function (doc) {
+            var b = doc.data();
+            if (doc.id === 'settings') { dta.plans = Array.isArray(b.plans) ? b.plans : []; return; }
+            if (doc.id.slice(0, 4) === 'day-') dta.days[doc.id.slice(4)] = normalize(b, doc.id.slice(4));
+          });
+          together.data[p.id] = dta;
+          clearTimeout(togetherTimer);
+          togetherTimer = setTimeout(function () { if (state.profile === 'both') renderTogether(); }, 100);
+        }, function () { setStatus('Unable to load both logbooks', true); }));
+      });
+    } else {
+      PROFILES.forEach(function (p) {
+        var dta = { days: {}, plans: [], loaded: true };
+        try {
+          var saved = JSON.parse(localStorage.getItem(p.key) || 'null');
+          if (saved) {
+            Object.keys(saved.days || {}).forEach(function (k) { dta.days[k] = normalize(saved.days[k], k); });
+            dta.plans = Array.isArray(saved.plans) ? saved.plans : [];
+          }
+        } catch (e) {}
+        together.data[p.id] = dta;
+      });
+    }
+    applyView();
+    window.scrollTo(0, 0);
+  }
+  function renderTogether() {
+    var root = $('both'); root.textContent = '';
+    root.appendChild(h('h3', { class: 'goals-title' }, 'Both of you · last 7 days'));
+    var grid = h('div', { class: 'duo' });
+    PROFILES.forEach(function (p) {
+      var dta = together.data[p.id];
+      grid.appendChild(h('div', { class: 'duo-card ' + p.id }, h('div', { class: 'duo-name' }, p.label),
+        dta ? statList(weekStats(dta.days, dta.plans), true) : h('p', { class: 'hint' }, 'Loading…')));
+    });
+    root.appendChild(grid);
+    var end = keyToIdx(todayKey()), start = end - 29;
+    function inRange(k) { var i = keyToIdx(k); return i >= start && i <= end; }
+    function both(title, note, make) {
+      var plot = h('div', { class: 'plot' });
+      root.appendChild(h('div', { class: 'chart' }, h('div', { class: 'chart-head' }, h('h3', null, title)),
+        h('div', { class: 'legend' }, h('span', null, h('i', { class: 'pn-b' }), 'Noey'), h('span', null, h('i', { class: 'pp-b' }), 'Poom')),
+        note && h('p', { class: 'hint' }, note), plot));
+      var series = PROFILES.map(function (p) { var dta = together.data[p.id]; return { name: p.label, cls: p.id === 'noey' ? 'pn' : 'pp', pts: dta ? make(p, dta) : [] }; }).filter(function (x) { return x.pts.length; });
+      if (series.length) drawPlot(plot, { kind: 'line', zero: title.indexOf('Weight') < 0, label: title + ' for both of you', series: series, start: start, end: end });
+      else plot.appendChild(h('div', { class: 'empty' }, 'Nothing logged in the last 30 days'));
+    }
+    both('Deficit / surplus · 30 days', 'Below 0 is a deficit, above 0 a surplus', function (p, dta) {
+      return Object.keys(dta.days).filter(inRange).sort().map(function (k) {
+        var v = deficitIn(dta.plans, dta.days[k], k); if (v == null) return null;
+        return { t: keyToIdx(k), y: -v, tip: p.label + ': ' + (v > 0 ? 'deficit ' + n(v) : v < 0 ? 'surplus ' + n(-v) : 'even') + ' kcal' };
+      }).filter(Boolean);
+    });
+    both('Weight change · 30 days', 'Kilograms up or down since the first weigh-in in this window', function (p, dta) {
+      var ks = Object.keys(dta.days).filter(function (k) { return inRange(k) && dta.days[k].weight != null; }).sort();
+      if (!ks.length) return [];
+      var w0 = dta.days[ks[0]].weight;
+      return ks.map(function (k) { var w = dta.days[k].weight, y = Math.round((w - w0) * 10) / 10; return { t: keyToIdx(k), y: y, tip: p.label + ': ' + n(w) + ' kg (' + signed(y) + ')' }; });
+    });
+  }
+
   // ---------- views ----------
   function setView(v) { state.view = v; applyView(); window.scrollTo(0, 0); }
   function applyView() {
-    var v = state.view;
+    var v = state.view, tg = state.profile === 'both';
+    $('both').hidden = !tg;
+    document.querySelector('nav').hidden = tg;
+    if (tg) {
+      ['log', 'charts', 'history', 'plan', 'goals', 'data-tools'].forEach(function (x) { $(x).hidden = true; });
+      renderTogether();
+      return;
+    }
     $('log').hidden = v !== 'log';
     $('charts').hidden = v !== 'charts';
     $('history').hidden = v !== 'history';
@@ -1471,7 +1688,8 @@ button:active:not(:disabled) { opacity: .55; }
   var LINK_KEY = LOCAL_KEY + '-link';
   var cloud = { me: null, books: null, stop: null, db: null, uid: null };
   // Noey may open Noey's and Poom's logs; Poom opens Poom's. Both share one code, so this is set by who they pick.
-  function cloudBook(id) { return id === cloud.me || cloud.me === 'noey' ? cloud.books[id].r : null; }
+  // Each of you can open the other's log to look at it. Editing stays with whoever picked that name.
+  function cloudBook(id) { return cloud.books[id].r; }
   function parseLink(text) {
     var m = /k=([0-9a-f]{32,})/.exec(text);
     return m ? { secret: m[1] } : null;
@@ -1624,10 +1842,9 @@ button:active:not(:disabled) { opacity: .55; }
     col = cloud.db.collection('books/' + cloudBook(id) + '/items');
     var viewOnly = isViewOnly(), note = $('viewnote');
     document.documentElement.classList.toggle('view-only', viewOnly);
-    note.hidden = !(viewOnly || cloud.me === 'poom');
+    note.hidden = !viewOnly;
     note.textContent = '';
-    if (viewOnly) note.appendChild(h('b', null, 'Viewing Poom · view only'));
-    else if (cloud.me === 'poom') note.textContent = 'Noey can also view your log';
+    if (viewOnly) note.appendChild(h('b', null, 'Viewing ' + profile().label + ' · view only'));
     renderWho();
     setStatus('Opening your logbook…');
     renderAll();
